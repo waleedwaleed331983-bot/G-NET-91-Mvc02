@@ -62,6 +62,8 @@ namespace GymManagementSystem.Services.Classes
             return UpdatedPlane;
         }
 
+      
+
         public async Task<bool> UpdatePlanAsync(int id, PlanUpdatedViewModel updatedPlan, CancellationToken ct = default)
         {
             var plan = await _planRepository.GetPlanByIdAsync(id, ct);
@@ -91,6 +93,19 @@ namespace GymManagementSystem.Services.Classes
             {
                 return false;
             }
+        }
+
+        public async Task<bool> ToggleStatus(int id, CancellationToken ct = default)
+        {
+            var plan = await _planRepository.GetPlanByIdAsync(id, ct);
+            var isActiveOrUpcomingMemberShip = await _memberShipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.UtcNow);
+            if (plan is null || (plan.IsActive && isActiveOrUpcomingMemberShip))
+            {
+                return false;
+            }
+            plan.IsActive =! plan.IsActive;
+            plan.UpdatedAt = DateTime.UtcNow;
+            return await _planRepository.UpdatePlanAsync(ct) > 0;
         }
 
     }
