@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymManagementSystem.Configurations
 {
-    public class MemberShipConfiguration : IEntityTypeConfiguration<MemberShips>
+    public class MemberShipConfiguration : IEntityTypeConfiguration<MemberShip>
     {
-        public void Configure(EntityTypeBuilder<MemberShips> builder)
+        public void Configure(EntityTypeBuilder<MemberShip> builder)
         {
             builder.Property(ms => ms.CreatedAt).HasDefaultValueSql("GETDATE()").IsRequired();
             builder.HasKey(ms => ms.Id);

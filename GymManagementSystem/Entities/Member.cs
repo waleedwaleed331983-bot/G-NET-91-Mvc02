@@ -1,9 +1,9 @@
 ﻿namespace GymManagementSystem.Entities
 {
-    public class Members: Person
+    public class Member: Person
     {
         public string? Photo { get; set; }
         public DateOnly JoinDate { get; set; } = default!;
-        public ICollection<MemberShips> MemberShips { get; set; } = new HashSet<MemberShips>(); 
+        public ICollection<MemberShip> MemberShips { get; set; } = new HashSet<MemberShip>(); 
     }
 }

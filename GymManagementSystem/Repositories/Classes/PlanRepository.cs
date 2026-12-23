@@ -12,12 +12,12 @@ namespace GymManagementSystem.Repositories.Classes
         {
             _context = context;
         }
-        public async Task<IEnumerable<Plans>> GetAllPlansAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
         {
             return await _context.Plans.ToListAsync(ct);
         }
 
-        public async Task<Plans?> GetPlanByIdAsync(int id, CancellationToken ct = default)
+        public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
         {
             return await _context.Plans.FindAsync([id], ct);
         }

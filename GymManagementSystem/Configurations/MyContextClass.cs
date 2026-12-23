@@ -13,10 +13,10 @@ namespace GymManagementSystem.Contexts
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
-        public DbSet<Members> Members { get; set; }
-        public DbSet<Trainers> Trainers { get; set; }
-        public DbSet<Plans> Plans { get; set; }
-        public DbSet<MemberShips> MemberShips { get; set; }
-        public DbSet<Sessions> Sessions { get; set; }
+        public DbSet<Member> Members { get; set; }
+        public DbSet<Trainer> Trainers { get; set; }
+        public DbSet<Plan> Plans { get; set; }
+        public DbSet<MemberShip> MemberShips { get; set; }
+        public DbSet<Session> Sessions { get; set; }
     }
 }

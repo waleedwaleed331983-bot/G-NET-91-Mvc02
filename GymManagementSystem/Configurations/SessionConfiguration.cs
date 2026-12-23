@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.Configurations
 {
-    public class SessionConfiguration : IEntityTypeConfiguration<Sessions>
+    public class SessionConfiguration : IEntityTypeConfiguration<Session>
     {
-        public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Sessions> builder)
+        public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Session> builder)
         {
             builder.Property(s => s.CreatedAt).HasDefaultValueSql("GETDATE()").IsRequired();
             builder.ToTable(t =>

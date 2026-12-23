@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymManagementSystem.Configurations
 {
-    public class PlanConfiguration : IEntityTypeConfiguration<Plans>
+    public class PlanConfiguration : IEntityTypeConfiguration<Plan>
     {
-        public void Configure(EntityTypeBuilder<Plans> builder)
+        public void Configure(EntityTypeBuilder<Plan> builder)
         {
             builder.Property(s => s.CreatedAt).HasDefaultValueSql("GETDATE()").IsRequired();
             builder.ToTable(t =>

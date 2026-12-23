@@ -1,0 +1,42 @@
+﻿using AutoMapper;
+using GymManagementSystem.Entities; 
+using GymManagementSystem.ViewModels.Member;
+using GymManagementSystem.ViewModels.Plan;
+using GymManagementSystem.ViewModels.Trainer;
+
+namespace GymManagementSystem.Profiles
+{
+    public class MappingProfile: Profile
+    {
+        public MappingProfile()
+        {
+            CreateMap<Member, MemberViewModel>();
+            CreateMap<Member, MemberDetailsViewModel>()
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"))
+                .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.MemberShips.Select(ms=>ms.Plan.Name).FirstOrDefault()))
+                .ForMember(dest => dest.MemberShipStatus, opt => opt.MapFrom(src => src.MemberShips.First().StartDate >= DateTime.UtcNow ? "Upcoming" : "Active"))
+                .ForMember(dest => dest.DOB, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
+                .ForMember(dest => dest.PlaMemberShipStartDate, opt => opt.MapFrom(src => src.MemberShips.First().StartDate.ToString()))
+                .ForMember(dest => dest.PlaMemberShipEndDate, opt => opt.MapFrom(src => src.MemberShips.First().EndDate.ToString()));
+            CreateMap<Plan, PlanViewModel>();
+            CreateMap<Plan, PlanUpdatedViewModel>();
+            CreateMap<PlanUpdatedViewModel, Plan>().ForMember(dest => dest.Id, opt => opt.Ignore());
+            CreateMap<CreateMemberViewModel, Member>().ForMember(dest => dest.Photo, opt => opt.Ignore())
+                .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToDateTime(TimeOnly.MinValue)))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+            {
+                City = src.City,
+                BuildingNumber = src.BuildingNumber,
+                Street = src.Street
+            }));
+            CreateMap<Member, UpdateMemberViewModel>();
+            CreateMap<UpdateMemberViewModel, Member>();
+            CreateMap<Member, MemberDetailsViewModel>();
+            CreateMap<Trainer, TrainerViewModel>().ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City));
+            CreateMap<Trainer, TrainerDetailsViewModel>().IncludeBase<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.DOB, opt => opt.MapFrom(src => src.DateOfBirth.ToString("yyyy-MM-dd")));
+        }
+    }
+}

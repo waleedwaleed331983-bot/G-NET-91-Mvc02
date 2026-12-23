@@ -2,7 +2,7 @@
 
 namespace GymManagementSystem.Entities
 {
-    public class Plans: BaseEntity
+    public class Plan: BaseEntity
     {
         public string Name { get; set; } = default!;
 
@@ -12,6 +12,6 @@ namespace GymManagementSystem.Entities
 
         public int DurationDays { get; set; } = default!;
         public bool IsActive { get; set; } = default!;
-        public ICollection<MemberShips> MemberShips { get; set; } = new HashSet<MemberShips>();
+        public ICollection<MemberShip> MemberShips { get; set; } = new HashSet<MemberShip>();
     }
 }

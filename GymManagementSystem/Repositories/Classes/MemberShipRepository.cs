@@ -14,7 +14,7 @@ namespace GymManagementSystem.Repositories.Classes
         {
             this.myContextClass = myContextClass;
         }
-        public async Task<bool> AnyAsync(Expression<Func<MemberShips, bool>> expression, CancellationToken ct = default)
+        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> expression, CancellationToken ct = default)
         {
             return await myContextClass.MemberShips.AnyAsync(expression, ct);
 
