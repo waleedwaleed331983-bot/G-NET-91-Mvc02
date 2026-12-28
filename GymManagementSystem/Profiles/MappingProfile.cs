@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using GymManagementSystem.Entities; 
 using GymManagementSystem.ViewModels.Member;
+using GymManagementSystem.ViewModels.MemberShip;
 using GymManagementSystem.ViewModels.Plan;
 using GymManagementSystem.ViewModels.Trainer;
 
@@ -37,6 +38,26 @@ namespace GymManagementSystem.Profiles
                 .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City));
             CreateMap<Trainer, TrainerDetailsViewModel>().IncludeBase<Trainer, TrainerViewModel>()
                 .ForMember(dest => dest.DOB, opt => opt.MapFrom(src => src.DateOfBirth.ToString("yyyy-MM-dd")));
+            CreateMap<CreateTrainerViewModel, Trainer>().ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToDateTime(TimeOnly.MinValue)))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    City = src.City,
+                    Street = src.Street
+                }))
+                .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => DateTime.Now));
+            CreateMap<Trainer, UpdateTrainerViewModel>()
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name));
+
+            CreateMap<UpdateTrainerViewModel, Trainer>().ForPath(dest => dest.Address.BuildingNumber, opt => opt.MapFrom(src => src.BuildingNumber))
+                .ForPath(dest => dest.Address.Street, opt => opt.MapFrom(src => src.Street))
+                .ForPath(dest => dest.Address.City, opt => opt.MapFrom(src => src.City));
+            CreateMap<MemberShip, MemberShipViewModel>()
+            .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+            .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name));
         }
     }
 }

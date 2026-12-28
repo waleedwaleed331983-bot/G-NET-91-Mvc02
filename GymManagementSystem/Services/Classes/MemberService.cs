@@ -23,7 +23,7 @@ namespace GymManagementSystem.Services.Classes
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
-            var members =  await _memberRepository.GetAllMembersAsync(ct);
+            var members =  await _memberRepository.GetAllAsync(ct);
             //var memberViewModels = members.Select(m => new MemberViewModel
             //{
             //    Id = m.Id,
@@ -98,7 +98,7 @@ namespace GymManagementSystem.Services.Classes
             if (HasActiveMemberShip) return false;
 
 
-            return await _memberRepository.DeleteAsync(member, ct);
+            return await _memberRepository.DeleteAsync(member, ct) >0;
 
         }
     }   

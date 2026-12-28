@@ -6,18 +6,21 @@ using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Classes
 {
-    public class MemberShipRepository : IMemberShipRepository
+    public class MemberShipRepository : GenericRepo<MemberShip> , IMemberShipRepository
     {
-        private readonly MyContextClass myContextClass;
 
-        public MemberShipRepository(MyContextClass myContextClass)
+
+        public MemberShipRepository(MyContextClass myContextClass):base(myContextClass)
         {
-            this.myContextClass = myContextClass;
+
         }
-        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> expression, CancellationToken ct = default)
-        {
-            return await myContextClass.MemberShips.AnyAsync(expression, ct);
 
+        public async Task<IEnumerable<MemberShip>> GetAllMemberShipWithPlanAndMembers(CancellationToken ct = default)
+        {
+            return await _myContextClass.MemberShips.Include(ms => ms.Member)
+                .Include(ms => ms.Plan)
+                .OrderBy(ms => ms.StartDate)
+                .ToListAsync();
         }
     }
 }

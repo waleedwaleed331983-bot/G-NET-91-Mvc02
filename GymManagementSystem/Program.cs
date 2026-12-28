@@ -1,4 +1,5 @@
 using GymManagementSystem.Contexts;
+using GymManagementSystem.DataSeeding;
 using GymManagementSystem.Profiles;
 using GymManagementSystem.Repositories.Classes;
 using GymManagementSystem.Repositories.Interfaces;
@@ -10,7 +11,7 @@ namespace GymManagementSystem
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,7 @@ namespace GymManagementSystem
                 }
                 );
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
@@ -34,8 +36,10 @@ namespace GymManagementSystem
             });
             builder.Services.AddScoped<ITrainerRepsitory, TrainerRepository>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
-
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddScoped(typeof(IGenericRepo<>), typeof(GenericRepo<>));
             var app = builder.Build();
+            await app.MigrateAndSeed();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

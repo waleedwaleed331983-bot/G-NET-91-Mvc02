@@ -1,0 +1,69 @@
+﻿@model UpdateTrainerViewModel
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit trainer</h1>
+        <p class="page-sub">Update details for <strong class="fw-bolder">@Model.Name</strong>. The name can't be changed.</p>
+    </div>
+</div>
+
+<form asp-controller="Trainer" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post" class="card-r form-card">
+    <input type="hidden" name="Name" value="Ahmed Ali" />
+    <div class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Contact &amp; specialty</h2>
+        <p class="form-section-hint">Email and phone must be unique.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label for="Email">Email</label>
+                <input type="email" name="Email" class="input-r" value="@Model.Email" />
+                <span class="field-error"></span>
+            </div>
+            <div class="field">
+                <label for="Phone">Phone</label>
+                <input type="tel" name="Phone" class="input-r" value="@Model.Phone" />
+                <span class="field-error"></span>
+            </div>
+            <div class="field full">
+                <label for="Specialties">Specialties</label>
+                <select id="Specialties" name="Specialties" class="input-r">
+                    <option value="0">General Fitness</option>
+                    <option value="1" >Strength Training</option>
+                    <option value="2">Yoga</option>
+                    <option value="3">Pilates</option>
+                    <option value="4">CrossFit</option>
+                    <option value="5">Boxing</option>
+                    <option value="6">Cardio</option>
+                </select>
+                <span class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Address</h2>
+        <p class="form-section-hint">Letters, numbers and spaces only.</p>
+        <div class="form-grid three">
+            <div class="field">
+                <label for="BuildingNumber">Building Number</label>
+                <input type="number" id="BuildingNumber" name="BuildingNumber" class="input-r" min="1" max="9000" value="@Model.BuildingNumber" />
+                <span class="field-error"></span>
+            </div>
+            <div class="field">
+                <label for="Street">Street</label>
+                <input type="text" name="Street" class="input-r" value="@Model.Street" />
+                <span class="field-error"></span>
+            </div>
+            <div class="field">
+                <label for="City">City</label>
+                <input type="text" name="City" class="input-r" value="@Model.City" />
+                <span class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-controller="Trainer" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2" ></i> Save changes</button>
+    </div>
+</form>
