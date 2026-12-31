@@ -3,8 +3,9 @@ using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Interfaces
 {
-    public interface ISessionRepository
+    public interface ISessionRepository: IGenericRepo<Session>
     {
-        Task<bool> AnyAsync(Expression<Func<Session, bool>> expression, CancellationToken cancellationToken = default);
+        Task<Session?> GetSessionWithTrainerById(int id, CancellationToken ct = default);
+        
     }
 }

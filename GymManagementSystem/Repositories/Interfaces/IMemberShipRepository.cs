@@ -6,5 +6,7 @@ namespace GymManagementSystem.Repositories.Interfaces
     public interface IMemberShipRepository: IGenericRepo<MemberShip>
     {
         Task<IEnumerable<MemberShip>> GetAllMemberShipWithPlanAndMembers(CancellationToken ct = default);
+
+        Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime now,CancellationToken ct = default);
     }
 }

@@ -3,6 +3,7 @@ using GymManagementSystem.Entities;
 using GymManagementSystem.ViewModels.Member;
 using GymManagementSystem.ViewModels.MemberShip;
 using GymManagementSystem.ViewModels.Plan;
+using GymManagementSystem.ViewModels.Session;
 using GymManagementSystem.ViewModels.Trainer;
 
 namespace GymManagementSystem.Profiles
@@ -58,6 +59,19 @@ namespace GymManagementSystem.Profiles
             CreateMap<MemberShip, MemberShipViewModel>()
             .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
             .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name));
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name));
+            CreateMap<Session, SessionDetailsViewModel>()
+                .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name))
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Description));
+            CreateMap<CreateSessionViewModel, Session>();
+            CreateMap<Session, UpdateSessionViewModel>();
+            CreateMap<UpdateSessionViewModel, Session>()
+                .ForMember(dest => dest.Trainer, opt => opt.Ignore())
+                .ForMember(dest => dest.Capacity, opt => opt.Ignore());
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
         }
     }
 }

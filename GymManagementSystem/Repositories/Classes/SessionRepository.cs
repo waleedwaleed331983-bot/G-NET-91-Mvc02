@@ -6,18 +6,18 @@ using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Classes
 {
-    public class SessionRepository : ISessionRepository
+    public class SessionRepository : GenericRepo<Session> ,  ISessionRepository
     {
-        private readonly MyContextClass _myContextClass;
-
-        public SessionRepository(MyContextClass myContextClass)
+        public SessionRepository(MyContextClass myContextClass):base(myContextClass)
         {
-            _myContextClass = myContextClass;
+
         }
 
-        public async Task<bool> AnyAsync(Expression<Func<Session, bool>> expression, CancellationToken cancellationToken = default)
+        public async Task<Session?> GetSessionWithTrainerById(int id, CancellationToken ct = default)
         {
-            return await _myContextClass.Sessions.AnyAsync(expression, cancellationToken);
+            var session = await _myContextClass.Sessions
+                .Include(s => s.Trainer).FirstOrDefaultAsync(s => s.Id == id, ct);
+            return session;
         }
     }
 }

@@ -43,9 +43,9 @@ namespace GymManagementSystem.Repositories.Classes
             return await _dbSet.AsNoTracking().ToListAsync(ct);
         }
 
-        public Task<int> UpdateAsync(CancellationToken ct = default)
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
         {
-            throw new NotImplementedException();
+            return await SaveAsync(ct);
         }
         private async Task<int> SaveAsync(CancellationToken ct = default)
         {

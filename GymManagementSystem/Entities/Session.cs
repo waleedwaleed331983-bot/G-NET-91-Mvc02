@@ -8,5 +8,6 @@
         public DateTime EndDate { get; set; } = default!;
         public Trainer Trainer { get; set; } = default!;
         public int TrainerId { get; set; }
+
     }
 }
